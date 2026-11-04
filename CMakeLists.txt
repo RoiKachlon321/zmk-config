@@ -1,3 +1,8 @@
+# Restart-reason log line; only in builds with logging + hwinfo (right half).
+if(CONFIG_LOG AND CONFIG_HWINFO)
+  target_sources(app PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/boot_log.c)
+endif()
+
 # Compile only when the right-half overlay enables the processor.
 if(CONFIG_ZMK_POINTING AND CONFIG_DT_HAS_ROI_CMD_SCROLL_ENABLED)
   # Module sources precede ZMK HID sources: restore Cmd before HID handles a key.
