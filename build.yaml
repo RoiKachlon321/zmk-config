@@ -21,6 +21,8 @@
 include:
   - board: nice_nano_v2
     shield: cosmos_left
+    # L sleeps after 5 min (not 15): waking L restarts it, the closed-case fix when L won't reconnect to R.
+    cmake-args: -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=300000
   - board: nice_nano_v2
     shield: cosmos_right
     snippet: studio-rpc-usb-uart
