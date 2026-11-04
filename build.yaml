@@ -22,7 +22,15 @@ include:
   - board: nice_nano_v2
     shield: cosmos_left
     # L sleeps after 5 min (not 15): waking L restarts it, the closed-case fix when L won't reconnect to R.
-    cmake-args: -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=300000
+    # Temporary USB log (info level, no keystrokes) + restart reason, to see why L won't reconnect.
+    cmake-args: >-
+      -DSNIPPET='zmk-usb-logging'
+      -DCONFIG_ZMK_IDLE_SLEEP_TIMEOUT=300000
+      -DCONFIG_ZMK_LOGGING_MINIMAL=y
+      -DCONFIG_ZMK_LOG_LEVEL_INF=y
+      -DCONFIG_HWINFO=y
+      -DCONFIG_LOG_BUFFER_SIZE=8192
+      -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=8000
   - board: nice_nano_v2
     shield: cosmos_right
     # Studio + always-on USB log (info level: no keystrokes), restart reason, no deep sleep.
