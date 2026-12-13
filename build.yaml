@@ -33,14 +33,17 @@ include:
       -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=8000
   - board: nice_nano_v2
     shield: cosmos_right
-    # Studio + always-on USB log (info level: no keystrokes), restart reason, no deep sleep.
-    # R could not wake from deep sleep by key press, and each wake restart broke the trackball.
+    # Studio + always-on USB log (info level: no keystrokes), restart reason.
+    # Deep sleep back on (Dec 2026): with it off, the battery ran flat and only a cable revived R.
+    # It was off because waking broke the trackball; the driver fork's init retry now covers that.
+    # R keeps the crystal clock and default radio power: the internal clock in cosmos.conf broke R's Bluetooth.
     # Logs are held 8 s after boot so the Mac reader (projects/cosmos-keyboard/logs/) catches startup.
     cmake-args: >-
       -DSNIPPET='studio-rpc-usb-uart;zmk-usb-logging'
       -DCONFIG_ZMK_STUDIO=y
       -DCONFIG_ZMK_STUDIO_LOCKING=n
-      -DCONFIG_ZMK_SLEEP=n
+      -DCONFIG_CLOCK_CONTROL_NRF_K32SRC_XTAL=y
+      -DCONFIG_BT_CTLR_TX_PWR_0=y
       -DCONFIG_ZMK_LOGGING_MINIMAL=y
       -DCONFIG_ZMK_LOG_LEVEL_INF=y
       -DCONFIG_HWINFO=y
