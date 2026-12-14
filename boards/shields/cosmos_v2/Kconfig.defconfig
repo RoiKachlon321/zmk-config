@@ -1,0 +1,18 @@
+# Cosmos v2 (54 keys, no trackball). Right half is central: it talks to the Mac.
+# Own Bluetooth name so the Mac pairs it separately from the first Cosmos (cosmos-laza).
+if SHIELD_COSMOS_V2_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "cosmos-v2"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif # SHIELD_COSMOS_V2_RIGHT
+
+if SHIELD_COSMOS_V2_LEFT || SHIELD_COSMOS_V2_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif # SHIELD_COSMOS_V2_LEFT || SHIELD_COSMOS_V2_RIGHT

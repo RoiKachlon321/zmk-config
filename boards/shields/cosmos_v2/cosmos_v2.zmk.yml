@@ -1,0 +1,12 @@
+file_format: "1"
+id: cosmos_v2
+name: cosmos-v2
+type: shield
+url: https://github.com/RoiKachlon321/zmk-config
+features:
+  - keys
+requires:
+  - pro_micro
+siblings:
+  - cosmos_v2_left
+  - cosmos_v2_right

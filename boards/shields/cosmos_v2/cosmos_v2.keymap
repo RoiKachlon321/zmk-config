@@ -1,0 +1,83 @@
+// Cosmos v2 starting keymap, carried over from the first Cosmos (cosmos.keymap): HJKL arrows,
+// Cmd+digit row, Sym layer, System layer for flashing/Bluetooth. Remap freely in ZMK Studio (right half, USB).
+// Key order follows default_transform in cosmos_v2.dtsi; line by line:
+//   number row / top row / home row / bottom row (10 each)
+//   LB1 LB2 . RB2 RB1 (keys under the bottom row)
+//   LT1 LT2 LT3 . RT3 RT2 RT1 (upper thumb arcs) / LT4 LT5 . RT5 RT4 (lower thumb pairs)
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+
+#define BASE 0
+#define LOWER 1
+#define SYM 2
+#define SYSTEM 3
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        base {
+            display-name = "Base";
+            bindings = <
+    &kp N1 &kp N2 &kp N3 &kp N4 &kp N5                  &kp N6 &kp N7 &kp N8     &kp N9  &kp N0
+    &kp Q  &kp W  &kp E  &kp R  &kp T                   &kp Y  &kp U  &kp I      &kp O   &kp P
+    &kp A  &kp S  &kp D  &kp F  &kp G                   &kp H  &kp J  &kp K      &kp L   &kp RSHFT
+    &kp Z  &kp X  &kp C  &kp V  &kp B                   &kp N  &kp M  &kp COMMA  &kp DOT &kp SLASH
+           &kp ESC &kp TAB                                            &kp QMARK  &mo SYM
+               &kp LGUI &kp SPACE &kp LCTRL         &kp LALT &kp RET &kp BSPC
+                        &mo LOWER &kp LSHFT         &kp RSHFT &kp DEL
+            >;
+        };
+
+        lower {
+            display-name = "Lower";
+            // Arrows on HJKL. Bottom row = Cmd + the digit above it. G = F13 (macOS area screenshot).
+            // Hold Lower, then the Sym key (right of ?) = System layer.
+            bindings = <
+    &kp F1     &kp F2     &kp F3     &kp F4     &kp F5        &kp F6     &kp F7     &kp F8     &kp F9     &kp F10
+    &trans     &trans     &trans     &trans     &trans        &kp HOME   &kp PG_DN  &kp PG_UP  &kp END    &kp F11
+    &trans     &trans     &trans     &trans     &kp F13       &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp F12
+    &kp LG(N1) &kp LG(N2) &kp LG(N3) &kp LG(N4) &kp LG(N5)    &kp LG(N6) &kp LG(N7) &kp LG(N8) &kp LG(N9) &kp LG(N0)
+           &trans &trans                                                &trans &mo SYSTEM
+               &trans &trans &trans                    &trans &trans &trans
+                      &trans &trans                    &trans &trans
+            >;
+        };
+
+        sym {
+            display-name = "Sym";
+            // Hold the key right of ?. Openers on T/G/B, closers on Y/H/N (as on the first Cosmos). Left thumbs = media.
+            bindings = <
+    &trans    &trans    &trans    &trans    &trans         &trans   &trans  &trans   &trans   &trans
+    &kp EXCL  &kp AT    &kp HASH  &kp DLLR  &kp LBKT       &kp RBKT &kp SQT &kp DQT  &kp SEMI &kp COLON
+    &kp TILDE &kp PLUS  &kp UNDER &kp MINUS &kp LBRC       &kp RBRC &kp CARET &kp AMPS &kp STAR &kp PRCNT
+    &kp GRAVE &kp BSLH  &kp PIPE  &kp EQUAL &kp LPAR       &kp RPAR &trans  &trans   &trans   &trans
+           &kp C_MUTE &kp C_PREV                                             &trans &trans
+               &kp C_VOL_DN &kp C_PP &kp C_VOL_UP      &trans &trans &trans
+                            &kp C_NEXT &trans          &trans &trans
+            >;
+        };
+
+        system {
+            display-name = "System";
+            // Hold Lower + Sym, then: Q = LEFT half flashing mode, P = RIGHT half flashing mode
+            // (&bootloader acts on the half its key is on). 1/2/3 = Bluetooth device 1/2/3.
+            // 0 = forget the current device (Bluetooth -> Clear Selected Profile), then pair it again.
+            bindings = <
+    &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &none &none   &none &none &none &none &bt BT_CLR
+    &bootloader  &none &none &none &none                 &none &none &none &none &bootloader
+    &none &none &none &none &none                        &none &none &none &none &none
+    &none &none &none &none &none                        &none &none &none &none &none
+           &none &none                                               &none &trans
+               &none &none &none                       &none &none &none
+                     &trans &none                      &none &none
+            >;
+        };
+
+        // Empty spare layers that ZMK Studio can turn on and fill later.
+        extra1 { status = "reserved"; };
+        extra2 { status = "reserved"; };
+    };
+};

@@ -1,0 +1,14 @@
+// Columns on the 017 edge, same on both halves: C0-C4 consecutive, C5 skips 011/104 to 106.
+
+#include "cosmos_v2.dtsi"
+
+&kscan {
+    col-gpios
+        = <&pro_micro 2 GPIO_ACTIVE_HIGH> // C0 1 q a z, silk 017
+        , <&pro_micro 3 GPIO_ACTIVE_HIGH> // C1 2 w s x LB1, silk 020
+        , <&pro_micro 4 GPIO_ACTIVE_HIGH> // C2 3 e d c LB2, silk 022
+        , <&pro_micro 5 GPIO_ACTIVE_HIGH> // C3 4 r f v LT1, silk 024
+        , <&pro_micro 6 GPIO_ACTIVE_HIGH> // C4 5 t g b LT2 LT4, silk 100
+        , <&pro_micro 9 GPIO_ACTIVE_HIGH> // C5 LT3 LT5, silk 106
+        ;
+};

@@ -1,0 +1,18 @@
+// Same column holes as the left (C0 = outer pinky column).
+
+#include "cosmos_v2.dtsi"
+
+&default_transform {
+    col-offset = <6>;
+};
+
+&kscan {
+    col-gpios
+        = <&pro_micro 2 GPIO_ACTIVE_HIGH> // C0 0 p ; /, silk 017
+        , <&pro_micro 3 GPIO_ACTIVE_HIGH> // C1 9 o l . RB1, silk 020
+        , <&pro_micro 4 GPIO_ACTIVE_HIGH> // C2 8 i k , RB2, silk 022
+        , <&pro_micro 5 GPIO_ACTIVE_HIGH> // C3 7 u j m RT1, silk 024
+        , <&pro_micro 6 GPIO_ACTIVE_HIGH> // C4 6 y h n RT2 RT4, silk 100
+        , <&pro_micro 9 GPIO_ACTIVE_HIGH> // C5 RT3 RT5, silk 106
+        ;
+};
