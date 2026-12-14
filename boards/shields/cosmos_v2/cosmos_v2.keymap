@@ -21,15 +21,13 @@
 
         base {
             display-name = "Base";
-            // Keys sit where a normal keyboard has them when v2 has that spot: ; on the right home pinky,
-            // ' on the extra key under , (closest free spot; ? = Shift + /, as on a normal keyboard). Shift is on both lower thumbs.
-            // Lower on two keys, as on v1: the key right of ' and the left lower thumb.
+            // Lower on two keys, as on v1: the key right of ? and the left lower thumb.
             bindings = <
     &kp N1 &kp N2 &kp N3 &kp N4 &kp N5                  &kp N6 &kp N7 &kp N8     &kp N9  &kp N0
     &kp Q  &kp W  &kp E  &kp R  &kp T                   &kp Y  &kp U  &kp I      &kp O   &kp P
-    &kp A  &kp S  &kp D  &kp F  &kp G                   &kp H  &kp J  &kp K      &kp L   &kp SEMI
+    &kp A  &kp S  &kp D  &kp F  &kp G                   &kp H  &kp J  &kp K      &kp L   &kp RSHFT
     &kp Z  &kp X  &kp C  &kp V  &kp B                   &kp N  &kp M  &kp COMMA  &kp DOT &kp SLASH
-           &kp ESC &kp TAB                                            &kp SQT    &mo LOWER
+           &kp ESC &kp TAB                                            &kp QMARK  &mo LOWER
                &kp LGUI &kp SPACE &kp LCTRL         &kp LALT &kp RET &kp BSPC
                         &mo LOWER &kp LSHFT         &kp RSHFT &kp DEL
             >;
@@ -38,7 +36,7 @@
         lower {
             display-name = "Lower";
             // Same symbols in the same spots as v1's live Lower. Digits on Q-P, arrows on HJKL,
-            // F13 (area screenshot) on the ' key (was ? on v1). Number row = F1-F10. D/F/G were trackball clicks on v1: empty.
+            // F13 (area screenshot) on ?. Number row = F1-F10. D/F/G were trackball clicks on v1: empty.
             // Lower + the right lower thumb (Del) = System layer.
             bindings = <
     &kp F1    &kp F2    &kp F3    &kp F4    &kp F5          &kp F6    &kp F7    &kp F8    &kp F9    &kp F10
