@@ -1,5 +1,7 @@
-// Cosmos v2 starting keymap, carried over from the first Cosmos (cosmos.keymap): HJKL arrows,
-// Cmd+digit row, Sym layer, System layer for flashing/Bluetooth. Remap freely in ZMK Studio (right half, USB).
+// Cosmos v2 starting keymap = Roi's LIVE first-Cosmos layout (ZMK Studio, recorded in
+// 3d-prints/projects/cosmos-keyboard/layout.md), not the older compiled cosmos.keymap.
+// Lower = the everyday layer (digits, arrows, symbols); no separate Sym layer.
+// Remap freely in ZMK Studio (right half, USB).
 // Key order follows default_transform in cosmos_v2.dtsi; line by line:
 //   number row / top row / home row / bottom row (10 each)
 //   LB1 LB2 . RB2 RB1 (keys under the bottom row)
@@ -11,8 +13,7 @@
 
 #define BASE 0
 #define LOWER 1
-#define SYM 2
-#define SYSTEM 3
+#define SYSTEM 2
 
 / {
     keymap {
@@ -20,12 +21,13 @@
 
         base {
             display-name = "Base";
+            // Lower on two keys, as on v1: the key right of ? and the left lower thumb.
             bindings = <
     &kp N1 &kp N2 &kp N3 &kp N4 &kp N5                  &kp N6 &kp N7 &kp N8     &kp N9  &kp N0
     &kp Q  &kp W  &kp E  &kp R  &kp T                   &kp Y  &kp U  &kp I      &kp O   &kp P
     &kp A  &kp S  &kp D  &kp F  &kp G                   &kp H  &kp J  &kp K      &kp L   &kp RSHFT
     &kp Z  &kp X  &kp C  &kp V  &kp B                   &kp N  &kp M  &kp COMMA  &kp DOT &kp SLASH
-           &kp ESC &kp TAB                                            &kp QMARK  &mo SYM
+           &kp ESC &kp TAB                                            &kp QMARK  &mo LOWER
                &kp LGUI &kp SPACE &kp LCTRL         &kp LALT &kp RET &kp BSPC
                         &mo LOWER &kp LSHFT         &kp RSHFT &kp DEL
             >;
@@ -33,37 +35,24 @@
 
         lower {
             display-name = "Lower";
-            // Arrows on HJKL. Bottom row = Cmd + the digit above it. G = F13 (macOS area screenshot).
-            // Hold Lower, then the Sym key (right of ?) = System layer.
+            // Same symbols in the same spots as v1's live Lower. Digits on Q-P, arrows on HJKL,
+            // F13 (area screenshot) on ?. Number row = F1-F10. D/F/G were trackball clicks on v1: empty.
+            // Lower + the right lower thumb (Del) = System layer.
             bindings = <
-    &kp F1     &kp F2     &kp F3     &kp F4     &kp F5        &kp F6     &kp F7     &kp F8     &kp F9     &kp F10
-    &trans     &trans     &trans     &trans     &trans        &kp HOME   &kp PG_DN  &kp PG_UP  &kp END    &kp F11
-    &trans     &trans     &trans     &trans     &kp F13       &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp F12
-    &kp LG(N1) &kp LG(N2) &kp LG(N3) &kp LG(N4) &kp LG(N5)    &kp LG(N6) &kp LG(N7) &kp LG(N8) &kp LG(N9) &kp LG(N0)
-           &trans &trans                                                &trans &mo SYSTEM
-               &trans &trans &trans                    &trans &trans &trans
-                      &trans &trans                    &trans &trans
-            >;
-        };
-
-        sym {
-            display-name = "Sym";
-            // Hold the key right of ?. Openers on T/G/B, closers on Y/H/N (as on the first Cosmos). Left thumbs = media.
-            bindings = <
-    &trans    &trans    &trans    &trans    &trans         &trans   &trans  &trans   &trans   &trans
-    &kp EXCL  &kp AT    &kp HASH  &kp DLLR  &kp LBKT       &kp RBKT &kp SQT &kp DQT  &kp SEMI &kp COLON
-    &kp TILDE &kp PLUS  &kp UNDER &kp MINUS &kp LBRC       &kp RBRC &kp CARET &kp AMPS &kp STAR &kp PRCNT
-    &kp GRAVE &kp BSLH  &kp PIPE  &kp EQUAL &kp LPAR       &kp RPAR &trans  &trans   &trans   &trans
-           &kp C_MUTE &kp C_PREV                                             &trans &trans
-               &kp C_VOL_DN &kp C_PP &kp C_VOL_UP      &trans &trans &trans
-                            &kp C_NEXT &trans          &trans &trans
+    &kp F1    &kp F2    &kp F3    &kp F4    &kp F5          &kp F6    &kp F7    &kp F8    &kp F9    &kp F10
+    &kp N1    &kp N2    &kp N3    &kp N4    &kp N5          &kp N6    &kp N7    &kp N8    &kp N9    &kp N0
+    &kp SEMI  &kp COLON &trans    &trans    &trans          &kp LEFT  &kp DOWN  &kp UP    &kp RIGHT &trans
+    &kp GRAVE &kp LT    &kp GT    &kp LBRC  &kp RBRC        &kp MINUS &kp PLUS  &kp EQUAL &kp UNDER &kp SQT
+           &kp PIPE &kp TILDE                                                   &kp F13   &kp DQT
+               &kp LBKT &trans &trans                  &kp RPAR &kp LPAR &trans
+                        &kp RBKT &trans                &trans &mo SYSTEM
             >;
         };
 
         system {
             display-name = "System";
-            // Hold Lower + Sym, then: Q = LEFT half flashing mode, P = RIGHT half flashing mode
-            // (&bootloader acts on the half its key is on). 1/2/3 = Bluetooth device 1/2/3.
+            // Hold Lower + Del (right lower thumb), then: Q = LEFT half flashing mode, P = RIGHT half
+            // flashing mode (&bootloader acts on the half its key is on). 1/2/3 = Bluetooth device 1/2/3.
             // 0 = forget the current device (Bluetooth -> Clear Selected Profile), then pair it again.
             bindings = <
     &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &none &none   &none &none &none &none &bt BT_CLR
@@ -72,12 +61,13 @@
     &none &none &none &none &none                        &none &none &none &none &none
            &none &none                                               &none &trans
                &none &none &none                       &none &none &none
-                     &trans &none                      &none &none
+                     &trans &none                      &none &trans
             >;
         };
 
-        // Empty spare layers that ZMK Studio can turn on and fill later.
+        // Empty spare layers that ZMK Studio can turn on and fill later (e.g. the F-key layer).
         extra1 { status = "reserved"; };
         extra2 { status = "reserved"; };
+        extra3 { status = "reserved"; };
     };
 };
