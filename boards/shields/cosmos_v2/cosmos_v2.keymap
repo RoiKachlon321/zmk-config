@@ -10,7 +10,12 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
+// Scroll keys (Lower + D / U): 34 small steps per second, one every 30 ms, so a quick tap scrolls a little.
+// ZMK's default (10 per second) ignores taps under ~0.1 s. Lines per step are set on the Mac (LinearMouse).
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 34
 #include <dt-bindings/zmk/pointing.h>
+
+&msc { trigger-period-ms = <30>; };
 
 #define BASE 0
 #define LOWER 1
